@@ -121,3 +121,21 @@ em { color: var(--accent); }
 .grille-produits .carte { gap: 12px; }
 .grille-produits .carte:nth-child(3n+2) { margin-top: 56px; }   /* 2e carte de chaque rangée décalée */
 .grille-produits .carte span { align-items: baseline; font-size: 24px; }  /* nom : 24 px dans la liste, 20 px à l'accueil */
+
+/* Fiche produit */
+.fiche-page { padding-top: 40px; }
+.fiche { display: grid; gap: 64px; align-items: start; margin-top: 32px;
+  grid-template-columns: repeat(auto-fit, minmax(min(520px, 100%), 1fr)); }
+.fiche-photo { width: 100%; aspect-ratio: 770/400; object-fit: cover; border-radius: 6px; }
+.fiche-infos { display: flex; flex-direction: column; gap: 24px; }
+.fiche-infos h1 { font-size: 72px; line-height: 1; }
+.fiche-prix { font-family: var(--titre); font-size: 36px; color: var(--accent); }
+.achat { border-top: 1.5px solid var(--texte); padding-top: 28px;
+  display: flex; flex-direction: column; gap: 20px; }
+.quantite { display: flex; align-items: center; gap: 6px; }
+.quantite b { margin-right: 26px; }
+.quantite button { width: 48px; height: 48px; border-radius: 50%; border: 1.5px solid var(--texte);
+  background: transparent; font-size: 22px; cursor: pointer; }
+.quantite span { min-width: 48px; text-align: center; font-weight: 700; font-size: 20px; }
+.total { display: flex; justify-content: space-between; align-items: baseline; font-size: 18px; }
+.total b { font-family: var(--titre); font-size: 30px; }

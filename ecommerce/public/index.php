@@ -59,4 +59,19 @@ Flight::route('/categorie/@id:[0-9]+', function ($id) {
     ]);
 });
 
+// La fiche d'un produit
+Flight::route('/produit/@id:[0-9]+', function ($id) {
+    $produit = fiche_produit($id);
+    if (!$produit) {
+        Flight::notFound();
+        return;
+    }
+    page('fiche', [
+        'titre'   => $produit['nom'],
+        'menu'    => 'produits',
+        'produit' => $produit,
+        'autres'  => produits_similaires($id, $produit['categorie_id'], 3)
+    ]);
+});
+
 Flight::start();
