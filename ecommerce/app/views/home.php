@@ -14,7 +14,11 @@
   </div>
 </section>
 
-<div class="bande"><div><span>Femmes</span><span>Hommes</span><span>Enfants</span><span>Accessoires</span></div></div>
+<div class="bande"><div>
+  <?php foreach ($categories as $c) { ?>
+  <span><?= htmlspecialchars($c['nom']) ?></span>
+  <?php } ?>
+</div></div>
 
 <section class="section">
   <div class="titre-ligne">
@@ -22,10 +26,9 @@
     <p class="intro">Chaque univers a sa collection, ses coupes et ses nouveautés de la saison.</p>
   </div>
   <div class="grille">
-    <a class="categorie" href="/categorie/1"><img src="/assets/images/women-01.jpg" alt="Femmes"><span>Femmes <small>01</small></span></a>
-    <a class="categorie" href="/categorie/2"><img src="/assets/images/men-02.jpg" alt="Hommes"><span>Hommes <small>02</small></span></a>
-    <a class="categorie" href="/categorie/3"><img src="/assets/images/kid-01.jpg" alt="Enfants"><span>Enfants <small>03</small></span></a>
-    <a class="categorie" href="#"><img src="/assets/images/baner-right-image-04.jpg" alt="Accessoires"><span>Accessoires <small>04</small></span></a>
+    <?php foreach ($categories as $i => $c) { ?>
+    <a class="categorie" href="/categorie/<?= (int) $c['id'] ?>"><img src="/assets/images/<?= htmlspecialchars($c['image']) ?>" alt="<?= htmlspecialchars($c['nom']) ?>"><span><?= htmlspecialchars($c['nom']) ?> <small><?= sprintf('%02d', $i + 1) ?></small></span></a>
+    <?php } ?>
   </div>
 </section>
 

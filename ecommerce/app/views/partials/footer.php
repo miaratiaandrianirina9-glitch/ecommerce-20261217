@@ -6,7 +6,9 @@
       <p>hexashop@company.com<br>010-020-0340</p>
     </div>
     <div class="colonne"><b>Boutique</b>
-      <a href="/categorie/1">Femmes</a><a href="/categorie/2">Hommes</a><a href="/categorie/3">Enfants</a>
+      <?php foreach ($categories as $c) { ?>
+      <a href="/categorie/<?= (int) $c['id'] ?>"><?= htmlspecialchars($c['nom']) ?></a>
+      <?php } ?>
     </div>
     <div class="colonne"><b>Liens utiles</b>
       <a href="/">Accueil</a><a href="#">À propos</a><a href="#">Aide</a><a href="#contact">Contact</a>
