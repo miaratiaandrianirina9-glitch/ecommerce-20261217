@@ -6,7 +6,7 @@
     <?php foreach ($categories as $c) { ?>
     <a href="/categorie/<?= (int) $c['id'] ?>"><?= htmlspecialchars($c['nom']) ?></a>
     <?php } ?>
-    <a href="/produits">Produits</a>
+    <a href="/produits"<?= (isset($menu) && $menu == 'produits') ? ' class="actif"' : '' ?>>Produits</a>
     <a href="#contact">À propos</a>
     <a href="#contact">Contact</a>
   </nav>

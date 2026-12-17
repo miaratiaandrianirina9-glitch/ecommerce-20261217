@@ -92,3 +92,32 @@ em { color: var(--accent); }
 .pied .section { padding-top: 80px; gap: 40px; }
 .pied a { padding: 4px 0; }
 .copyright { max-width: 1280px; margin: 0 auto; padding: 0 40px 40px; color: #B9B0A0; }
+
+/* Menu : lien de la page courante, comme dans products.html */
+.menu a { padding: 10px 0; }
+.menu a.actif { color: var(--accent); border-bottom: 2px solid var(--accent); }
+
+/* Carte produit : photo puis nom et prix (espace de 10 px, comme dans le template) */
+.carte { display: flex; flex-direction: column; gap: 10px; }
+
+/* Page /produits et /categorie/@id */
+.entete-page { padding: 40px 40px 24px; }
+.fil-ariane { font-size: 13px; letter-spacing: .1em; text-transform: uppercase;
+  color: var(--discret); margin-bottom: 28px; }
+.fil-ariane span { color: var(--texte); font-weight: 700; }
+.entete-liste { display: flex; flex-wrap: wrap; justify-content: space-between;
+  align-items: end; gap: 20px 48px; }
+.entete-liste h1 { font-size: 92px; line-height: 1; letter-spacing: -.03em; }
+.entete-liste p { max-width: 340px; color: var(--texte-2); font-size: 17px; }
+.onglets { display: flex; flex-wrap: wrap; gap: 10px 32px; margin-top: 48px; padding: 14px 0;
+  border-top: 1.5px solid var(--texte); border-bottom: 1px solid #CFC5B5;
+  font-size: 15px; font-weight: 500; }
+.onglets a { padding: 8px 0; }
+.onglets a.actif { font-weight: 700; border-bottom: 2px solid var(--accent); color: var(--accent); }
+
+.liste-produits { padding: 32px 40px 64px; }
+.grille-produits { display: grid; gap: 48px 28px;
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); }
+.grille-produits .carte { gap: 12px; }
+.grille-produits .carte:nth-child(3n+2) { margin-top: 56px; }   /* 2e carte de chaque rangée décalée */
+.grille-produits .carte span { align-items: baseline; font-size: 24px; }  /* nom : 24 px dans la liste, 20 px à l'accueil */

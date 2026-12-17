@@ -35,26 +35,17 @@
 <section class="section" id="nouveautes">
   <div class="titre-ligne"><h2>Les nouveautés</h2></div>
 
+  <?php foreach ($categories as $c) { ?>
   <div class="grille rayon">
-    <div class="colonne"><h3>Femmes</h3><p class="intro">Des détails soignés, du jour au soir.</p><a class="lien" href="/categorie/1">Tout voir</a></div>
-    <a class="carte" href="#"><img src="/assets/images/women-01.jpg" alt="New Green Jacket"><span>New Green Jacket <b>$75.00</b></span></a>
-    <a class="carte" href="#"><img src="/assets/images/women-02.jpg" alt="Classic Dress"><span>Classic Dress <b>$45.00</b></span></a>
-    <a class="carte" href="#"><img src="/assets/images/women-03.jpg" alt="Spring Collection"><span>Spring Collection <b>$130.00</b></span></a>
+    <div class="colonne"><h3><?= htmlspecialchars($c['nom']) ?></h3><p class="intro"><?= htmlspecialchars($c['description']) ?></p><a class="lien" href="/categorie/<?= (int) $c['id'] ?>">Tout voir</a></div>
+    <?php foreach ($nouveautes[$c['id']] as $p) { ?>
+    <a class="carte" href="/produit/<?= (int) $p['id'] ?>"><img src="/<?= htmlspecialchars($p['photo']) ?>" alt="<?= htmlspecialchars($p['nom']) ?>"><span><?= htmlspecialchars($p['nom']) ?> <b>$<?= number_format($p['prix'], 2, '.', '') ?></b></span></a>
+    <?php } ?>
+    <?php if (empty($nouveautes[$c['id']])) { ?>
+    <p class="intro">Aucun produit pour le moment.</p>
+    <?php } ?>
   </div>
-
-  <div class="grille rayon">
-    <div class="colonne"><h3>Hommes</h3><p class="intro">Des basiques solides et quelques audaces.</p><a class="lien" href="/categorie/2">Tout voir</a></div>
-    <a class="carte" href="#"><img src="/assets/images/men-01.jpg" alt="Classic Spring"><span>Classic Spring <b>$120.00</b></span></a>
-    <a class="carte" href="#"><img src="/assets/images/men-02.jpg" alt="Air Force 1 X"><span>Air Force 1 X <b>$90.00</b></span></a>
-    <a class="carte" href="#"><img src="/assets/images/men-03.jpg" alt="Love Nana '20"><span>Love Nana '20 <b>$150.00</b></span></a>
-  </div>
-
-  <div class="grille rayon">
-    <div class="colonne"><h3>Enfants</h3><p class="intro">Confortable, résistant, prêt pour la récré.</p><a class="lien" href="/categorie/3">Tout voir</a></div>
-    <a class="carte" href="#"><img src="/assets/images/kid-01.jpg" alt="School Collection"><span>School Collection <b>$80.00</b></span></a>
-    <a class="carte" href="#"><img src="/assets/images/kid-02.jpg" alt="Summer Cap"><span>Summer Cap <b>$12.00</b></span></a>
-    <a class="carte" href="#"><img src="/assets/images/kid-03.jpg" alt="Classic Kid"><span>Classic Kid <b>$30.00</b></span></a>
-  </div>
+  <?php } ?>
 </section>
 
 <section class="section">

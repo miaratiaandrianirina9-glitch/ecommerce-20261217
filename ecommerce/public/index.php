@@ -10,6 +10,7 @@ Flight::register('db', 'PDO', ['sqlite:' . __DIR__ . '/../data/shop.db'], functi
 
 // Fonctions d'accès à la base
 require __DIR__ . '/../app/models/categorie.php';
+require __DIR__ . '/../app/models/produit.php';
 
 // Fonction de rendu commune à toutes les pages
 function page($vue, $donnees) {
@@ -22,9 +23,40 @@ function page($vue, $donnees) {
     Flight::render('layout', $donnees);
 }
 
-// La route de l'accueil
+// La route de l'accueil : 3 nouveautés par catégorie
 Flight::route('/', function () {
-    page('home', ['titre' => 'Accueil']);
+    $nouveautes = [];
+    foreach (liste_categories() as $categorie) {
+        $nouveautes[$categorie['id']] = derniers_produits($categorie['id'], 3);
+    }
+    page('home', ['titre' => 'Accueil', 'nouveautes' => $nouveautes]);
+});
+
+// Tous les produits
+Flight::route('/produits', function () {
+    page('produits', [
+        'titre'     => 'Produits',
+        'menu'      => 'produits',
+        'produits'  => tous_les_produits(),
+        'active'    => null,
+        'categorie' => null
+    ]);
+});
+
+// Les produits d'une catégorie (même vue que /produits)
+Flight::route('/categorie/@id:[0-9]+', function ($id) {
+    $categorie = categorie_par_id($id);
+    if (!$categorie) {
+        Flight::notFound();
+        return;
+    }
+    page('produits', [
+        'titre'     => $categorie['nom'],
+        'menu'      => 'produits',
+        'produits'  => produits_par_categorie($id),
+        'active'    => (int) $id,
+        'categorie' => $categorie
+    ]);
 });
 
 Flight::start();
